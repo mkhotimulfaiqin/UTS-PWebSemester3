@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Guestbook — KAFA Store</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <h1 class="logo">
+      <a href="index.html">
+        <img src="img/logo.png" alt="Logo" class="logo-img">
+        KAFA Store
+      </a>
+    </h1>
+    <nav>
+      <ul class="nav">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="products.html">Produk</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="contact.html">Guestbook</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+  <main class="container">
+    <h2>Buku Tamu / Pertanyaan</h2>
+
+    <form id="guestForm" class="form-card" novalidate>
+      <label>Nama
+        <input type="text" name="name" required />
+      </label>
+
+      <label>Email
+        <input type="email" name="email" required />
+      </label>
+
+      <label>Pesan
+        <textarea name="message" rows="4" required></textarea>
+      </label>
+
+      <div class="form-actions">
+        <input type="submit" value="Kirim" />
+      </div>
+    </form>
+
+    <section class="guest-list">
+      <h3>Pesan Pengunjung</h3>
+      <ul id="entries"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2025 KAFA Store — Marketplace NO.1 Se-Malang Raya</p>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('guestForm');
+    const list = document.getElementById('entries');
+
+    function loadEntries(){
+      const data = JSON.parse(localStorage.getItem('guestbook') || '[]');
+      list.innerHTML = data.map(e => `<li><strong>${escapeHtml(e.name)}</strong> (${escapeHtml(e.email)})<p>${escapeHtml(e.message)}</p></li>`).join('');
+    }
+
+    function escapeHtml(text){
+      return text.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!this.checkValidity()){
+        alert('Silakan lengkapi form.');
+        return;
+      }
+      const fd = new FormData(this);
+      const entry = { name: fd.get('name'), email: fd.get('email'), message: fd.get('message'), date: new Date().toISOString() };
+      const arr = JSON.parse(localStorage.getItem('guestbook') || '[]');
+      arr.unshift(entry);
+      localStorage.setItem('guestbook', JSON.stringify(arr));
+      this.reset();
+      loadEntries();
+    });
+
+    // load on init
+    loadEntries();
+  </script>
+</body>
+</html>

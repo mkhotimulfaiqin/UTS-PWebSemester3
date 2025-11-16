@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register Member — KAFA Store</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <h1 class="logo">
+      <a href="index.html">
+        <img src="img/logo.png" alt="Logo" class="logo-img">
+        KAFA Store
+      </a>
+    </h1>
+    <nav>
+      <ul class="nav">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="products.html">Produk</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="contact.html">Guestbook</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+  <main class="container">
+    <h2>Daftar Akun</h2>
+    <form id="registerForm" action="#" method="post" class="form-card" novalidate>
+      <label>Nama
+        <input type="text" name="fullname" required maxlength="60" />
+      </label>
+
+      <label>Email
+        <input type="email" name="email" required placeholder="nama@contoh.com" />
+      </label>
+
+      <label>Password
+        <!-- contoh penggunaan pattern untuk password: minimal 8 karakter, setidaknya 1 angka -->
+        <input type="password" name="password" pattern="(?=.*\d).{8,}" required
+               title="Minimal 8 karakter dan harus mengandung setidaknya 1 angka" />
+      </label>
+
+      <label>Telepon
+        <input type="tel" name="phone" pattern="\+?\d{9,15}" required
+               title="Masukkan nomor telepon (9-15 digit), bisa diawali +." />
+      </label>
+
+      <div class="form-actions">
+        <input type="reset" value="Bersihkan" />
+        <input type="submit" value="Daftar" />
+      </div>
+    </form>
+    <p class="note">Catatan: Form ini hanya demo</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2025 KAFA Store — Marketplace NO.1 Se-Malang Raya</p>
+    </div>
+  </footer>
+
+  <script>
+    // validasi sederhana sebelum submit
+    document.getElementById('registerForm').addEventListener('submit', function(e){
+      if(!this.checkValidity()){
+        e.preventDefault();
+        alert('Mohon lengkapi form dengan benar.');
+      } else {
+        e.preventDefault();
+        alert('Terima kasih! (Demo) Data tidak dikirimkan tanpa backend.');
+      }
+    });
+  </script>
+</body>
+</html>
